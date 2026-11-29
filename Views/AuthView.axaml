@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyMvvmApp.ViewModels"
+             x:Class="MyMvvmApp.Views.AuthView"
+             x:DataType="vm:AuthViewModel">
+	<Grid RowDefinitions="*, Auto">
+
+		<StackPanel Spacing="10" IsVisible="{Binding !IsAuthenticated}">
+			<TextBlock Text="Авторизация" FontSize="18" FontWeight="Bold"/>
+			<TextBox Text="{Binding Email}" Watermark="Email"/>
+			<TextBox Text="{Binding Password}" PasswordChar="*" Watermark="Пароль"/>
+			<TextBlock Text="{Binding ErrorMessage}" Foreground="Red" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+			<Button Content="Войти" Command="{Binding LoginCommand}" IsEnabled="{Binding !IsBusy}"/>
+		</StackPanel>
+
+		<StackPanel IsVisible="{Binding IsAuthenticated}" VerticalAlignment="Center">
+			<TextBlock Text="Вы авторизованы" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+			<Button Content="Выйти" Command="{Binding LogoutCommand}" HorizontalAlignment="Center"/>
+		</StackPanel>
+
+		<Button Grid.Row="1" Content="Регистрация" Command="{Binding OpenRegisterDialogCommand}"
+                IsVisible="{Binding !IsAuthenticated}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+	</Grid>
+</UserControl>

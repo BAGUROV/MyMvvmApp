@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MyMvvmApp.ViewModels"
+        xmlns:views="using:MyMvvmApp.Views"
+        x:Class="MyMvvmApp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="MyMvvmApp" Width="800" Height="600">
+
+	<Window.DataTemplates>
+		<DataTemplate DataType="vm:View1ViewModel">
+			<views:View1 />
+		</DataTemplate>
+		<DataTemplate DataType="vm:View2ViewModel">
+			<views:View2 />
+		</DataTemplate>
+		<DataTemplate DataType="vm:AuthViewModel">
+			<views:AuthView />
+		</DataTemplate>
+	</Window.DataTemplates>
+
+	<Grid ColumnDefinitions="*, 300" Margin="15">
+
+		<Grid Grid.Column="0" RowDefinitions="Auto, *" Margin="0,0,15,0">
+			<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,15">
+				<Button Content="Профиль" Command="{Binding NavigateToView1Command}"/>
+				<Button Content="Контакты" Command="{Binding NavigateToView2Command}"/>
+			</StackPanel>
+
+			<Border Grid.Row="1" BorderBrush="#CCC" BorderThickness="1" CornerRadius="6" Padding="15">
+				<ContentControl Content="{Binding CurrentViewModel}"/>
+			</Border>
+		</Grid>
+
+		<Border Grid.Column="1" BorderBrush="#CCC" BorderThickness="1" CornerRadius="6" Padding="15">
+			<ContentControl Content="{Binding AuthViewModel}"/>
+		</Border>
+	</Grid>
+
+</Window>

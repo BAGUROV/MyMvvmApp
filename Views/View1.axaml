@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyMvvmApp.ViewModels"
+             x:Class="MyMvvmApp.Views.View1"
+             x:DataType="vm:View1ViewModel">
+	<StackPanel>
+		<TextBlock Text="Пожалуйста, авторизуйтесь."
+                   IsVisible="{Binding !IsAuthenticated}"
+                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+		<StackPanel IsVisible="{Binding IsAuthenticated}" Spacing="10">
+			<TextBlock Text="Профиль пользователя" Classes="Title"/>
+			<TextBlock Text="{Binding User.User.Id, StringFormat='ID: {0}'}"/>
+			<TextBlock Text="{Binding User.User.Email, StringFormat='Email: {0}'}"/>
+			<TextBlock Text="{Binding User.User.Name, StringFormat='Имя: {0}'}"/>
+			<TextBlock Text="{Binding User.User.Role, StringFormat='Роль: {0}'}"/>
+			<Image Source="{Binding User.User.Avatar}" Width="100" Height="100" />
+		</StackPanel>
+	</StackPanel>
+</UserControl>

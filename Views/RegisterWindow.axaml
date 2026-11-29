@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MyMvvmApp.ViewModels"
+        x:Class="MyMvvmApp.Views.RegisterWindow"
+        x:DataType="vm:RegisterViewModel"
+        Title="Регистрация" Width="350" Height="400"
+        WindowStartupLocation="CenterOwner">
+
+	<Grid Margin="20" RowDefinitions="*, Auto">
+		<StackPanel Spacing="15" Grid.Row="0">
+			<TextBlock Text="Создание аккаунта" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+			<StackPanel Spacing="5">
+				<TextBlock Text="Имя:"/>
+				<TextBox Text="{Binding Name}" Watermark="Введите имя"/>
+			</StackPanel>
+
+			<StackPanel Spacing="5">
+				<TextBlock Text="Email:"/>
+				<TextBox Text="{Binding Email}" Watermark="example@mail.com"/>
+			</StackPanel>
+
+			<StackPanel Spacing="5">
+				<TextBlock Text="Пароль:"/>
+				<TextBox Text="{Binding Password}" PasswordChar="*" Watermark="Минимум 6 символов"/>
+			</StackPanel>
+
+			<TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"
+                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+		</StackPanel>
+
+		<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+			<Button Content="Отмена" Command="{Binding CancelCommand}"/>
+			<Button Content="Зарегистрироваться" Command="{Binding RegisterCommand}" IsEnabled="{Binding !IsBusy}"/>
+		</StackPanel>
+	</Grid>
+</Window>
